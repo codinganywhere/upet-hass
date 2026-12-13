@@ -53,15 +53,25 @@ def _schema(
             selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
         ),
     }
-    if not DEFAULT_APP_KEY:
-        fields[vol.Required(CONF_APP_KEY, default=defaults.get(CONF_APP_KEY, ""))] = selector.TextSelector(
-            selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
-        )
-    if not DEFAULT_APP_ID:
-        fields[vol.Required(CONF_APP_ID, default=defaults.get(CONF_APP_ID, ""))] = str
-    if not DEFAULT_PRODUCT:
-        fields[vol.Required(CONF_PRODUCT, default=defaults.get(CONF_PRODUCT, ""))] = str
+    # Required only when no bundled default exists; otherwise optional overrides
+    # (needed e.g. when the UPET-ASIA app uses different app credentials).
+    key_marker = vol.Optional if DEFAULT_APP_KEY else vol.Required
+    id_marker = vol.Optional if DEFAULT_APP_ID else vol.Required
+    product_marker = vol.Optional if DEFAULT_PRODUCT else vol.Required
+    fields[vol.Optional(CONF_BASE_URL, default=defaults.get(CONF_BASE_URL, ""))] = str
+    fields[key_marker(CONF_APP_KEY, default=defaults.get(CONF_APP_KEY, ""))] = selector.TextSelector(
+        selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+    )
+    fields[id_marker(CONF_APP_ID, default=defaults.get(CONF_APP_ID, ""))] = str
+    fields[product_marker(CONF_PRODUCT, default=defaults.get(CONF_PRODUCT, ""))] = str
     return vol.Schema(fields)
+
+
+def _override(value: Any, default: str) -> str:
+    """Return a non-empty user override, or the bundled default."""
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return default
 
 
 def _validate_input(data: dict[str, Any]) -> list[dict[str, Any]]:
@@ -113,11 +123,13 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 connection_data = {
                     **user_input,
                     CONF_COUNTRY: country,
-                    CONF_APP_KEY: DEFAULT_APP_KEY or user_input.get(CONF_APP_KEY),
-                    CONF_APP_ID: DEFAULT_APP_ID or user_input.get(CONF_APP_ID),
+                    CONF_APP_KEY: _override(user_input.get(CONF_APP_KEY), DEFAULT_APP_KEY),
+                    CONF_APP_ID: _override(user_input.get(CONF_APP_ID), DEFAULT_APP_ID),
                     CONF_AREA_CODE: country,
-                    CONF_BASE_URL: base_url_for_country(country),
-                    CONF_PRODUCT: DEFAULT_PRODUCT or user_input.get(CONF_PRODUCT),
+                    CONF_BASE_URL: _override(
+                        user_input.get(CONF_BASE_URL), base_url_for_country(country)
+                    ).rstrip("/"),
+                    CONF_PRODUCT: _override(user_input.get(CONF_PRODUCT), DEFAULT_PRODUCT),
                     CONF_DEVICE_ID: uuid.uuid4().hex,
                 }
                 devices = await self.hass.async_add_executor_job(_validate_input, connection_data)

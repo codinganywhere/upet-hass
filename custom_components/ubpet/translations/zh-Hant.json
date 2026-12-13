@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UPET / Airrobo 貓砂機",
+        "description": "選擇你在 UPET/Airrobo App 中設定的國家，再輸入帳號密碼。伺服器網址、App key、App ID、Product 留空即使用該地區的預設值。",
+        "data": {
+          "country": "國家",
+          "username": "帳號",
+          "password": "密碼",
+          "app_key": "App key",
+          "base_url": "伺服器網址",
+          "app_id": "App ID",
+          "product": "Product"
+        },
+        "data_description": {
+          "base_url": "選填。覆寫地區伺服器，例如 https://apis-jp.airrobo-home.com",
+          "app_id": "選填。覆寫內建的 App ID（UPET-ASIA 可能不同）。",
+          "app_key": "選填。覆寫內建的 App key。",
+          "product": "選填。覆寫內建的 Product 代碼。"
+        }
+      }
+    },
+    "error": {
+      "auth_failed": "登入失敗，請檢查帳號密碼（或地區、App 憑證）。",
+      "cannot_connect": "無法連線到 UPET 伺服器。",
+      "unknown": "發生未預期的錯誤，請查看 Home Assistant 記錄。",
+      "missing_required": "國家、帳號和密碼為必填。"
+    },
+    "abort": {
+      "already_configured": "這個帳號已經設定過了。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "box_status": {
+        "name": "Box status"
+      },
+      "box_use_times": {
+        "name": "Box use times"
+      },
+      "waste_bin_level": {
+        "name": "Waste bin level"
+      },
+      "waste_bin_last_reset": {
+        "name": "Waste bin last reset"
+      },
+      "box_full_max": {
+        "name": "Box full max"
+      },
+      "box_full_alert": {
+        "name": "Box full alert"
+      },
+      "deodorant_remaining_days": {
+        "name": "Deodorant remaining days"
+      },
+      "cat_weight": {
+        "name": "Weight"
+      },
+      "cat_visits": {
+        "name": "Visits"
+      },
+      "cat_cost_time": {
+        "name": "Usage duration"
+      },
+      "firmware_version": {
+        "name": "Firmware version"
+      },
+      "auto_clean_delay_current": {
+        "name": "Auto clean delay"
+      },
+      "wifi_name": {
+        "name": "Wi-Fi name"
+      },
+      "empty_waste_bin_reminder_days": {
+        "name": "Empty waste bin reminder days"
+      },
+      "mqtt_work_mode": {
+        "name": "MQTT work mode"
+      },
+      "mqtt_work_state": {
+        "name": "MQTT work state"
+      },
+      "mqtt_work_cause": {
+        "name": "MQTT work cause"
+      },
+      "last_rest_update": {
+        "name": "Last REST update"
+      },
+      "last_mqtt_update": {
+        "name": "Last MQTT update"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "deodorant_expired": {
+        "name": "Deodorant expired"
+      },
+      "sensor_switch": {
+        "name": "Sensor enabled"
+      },
+      "camera_switch": {
+        "name": "Camera enabled"
+      },
+      "control_board_switch": {
+        "name": "Child lock"
+      }
+    },
+    "number": {
+      "auto_clean_delay": {
+        "name": "Auto clean delay"
+      }
+    },
+    "switch": {
+      "deodorant_alert": {
+        "name": "Deodorant alert"
+      },
+      "do_not_disturb": {
+        "name": "Do not disturb"
+      },
+      "light_schedule": {
+        "name": "Light schedule"
+      },
+      "empty_waste_bin_reminder": {
+        "name": "Empty waste bin reminder"
+      },
+      "auto_clean": {
+        "name": "Auto clean"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Do not disturb start"
+      },
+      "do_not_disturb_end": {
+        "name": "Do not disturb end"
+      },
+      "light_schedule_start": {
+        "name": "Light schedule start"
+      },
+      "light_schedule_end": {
+        "name": "Light schedule end"
+      },
+      "empty_waste_bin_reminder_time": {
+        "name": "Empty waste bin reminder time"
+      }
+    },
+    "select": {
+      "empty_waste_bin_reminder_days_select": {
+        "name": "Empty waste bin reminder days"
+      }
+    },
+    "button": {
+      "rest_request": {
+        "name": "REST request"
+      },
+      "mqtt_request_state": {
+        "name": "Request state"
+      },
+      "reset_waste_bin": {
+        "name": "Reset waste bin"
+      },
+      "mqtt_start_clean_up": {
+        "name": "Start clean"
+      },
+      "mqtt_pause_clean_up": {
+        "name": "Pause clean"
+      },
+      "mqtt_resume_clean_up": {
+        "name": "Resume clean"
+      },
+      "mqtt_start_flatten": {
+        "name": "Flatten"
+      },
+      "mqtt_pause_flatten": {
+        "name": "Pause flatten"
+      },
+      "mqtt_resume_flatten": {
+        "name": "Resume flatten"
+      },
+      "mqtt_start_rise": {
+        "name": "Raise litter rake"
+      },
+      "mqtt_start_drop": {
+        "name": "Lower litter rake"
+      }
+    }
+  }
+}

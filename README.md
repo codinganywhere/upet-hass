@@ -92,6 +92,14 @@ If you maintain a private deployment and want to override the bundled app creden
 use `custom_components/ubpet/secrets.py.example` as a template for a private
 `secrets.py`.
 
+### Asia / UPET-ASIA accounts (this fork)
+
+Countries served by the UPET-ASIA app (TW, HK, MO, JP, KR, SG, MY, TH, PH, VN,
+ID, AU, NZ) are mapped to `https://apis-jp.airrobo-home.com`. This endpoint and
+whether it accepts the bundled (EU app) credentials are not yet confirmed. If
+login fails, the setup form accepts optional overrides for Base URL, App key,
+App ID and Product.
+
 ## Entities
 
 Device sensors:

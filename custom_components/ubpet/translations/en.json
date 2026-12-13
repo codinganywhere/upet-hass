@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "UPET / Airrobo Cat Litter Box",
-        "description": "Select the country configured in the UPET/Airrobo app, then enter your account credentials.",
+        "description": "Select the country configured in the UPET/Airrobo app, then enter your account credentials. Leave Base URL, App key, App ID and Product empty to use the defaults for your region.",
         "data": {
           "country": "Country",
           "username": "Account",
@@ -12,6 +12,12 @@
           "base_url": "Base URL",
           "app_id": "App ID",
           "product": "Product"
+        },
+        "data_description": {
+          "base_url": "Optional. Override the regional API endpoint, e.g. https://apis-jp.airrobo-home.com",
+          "app_id": "Optional. Override the bundled app ID (the UPET-ASIA app may use a different one).",
+          "app_key": "Optional. Override the bundled app key.",
+          "product": "Optional. Override the bundled product code."
         }
       }
     },

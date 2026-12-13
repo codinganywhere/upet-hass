@@ -50,3 +50,17 @@ class ConstUnitTests(unittest.TestCase):
 
         self.assertEqual(const.base_url_for_country("UA"), const.EU_BASE_URL)
         self.assertEqual(const.base_url_for_country("DE"), const.EU_BASE_URL)
+
+
+class AsiaRegionTests(unittest.TestCase):
+    def test_taiwan_is_supported_and_uses_asia_endpoint(self):
+        const = _load_const_module()
+
+        self.assertIn("TW", const.SUPPORTED_COUNTRIES)
+        self.assertEqual(const.base_url_for_country("TW"), const.ASIA_BASE_URL)
+        self.assertEqual(const.base_url_for_country("JP"), const.ASIA_BASE_URL)
+
+    def test_supported_countries_have_no_duplicates(self):
+        const = _load_const_module()
+
+        self.assertEqual(len(const.SUPPORTED_COUNTRIES), len(set(const.SUPPORTED_COUNTRIES)))
